@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.neobi/mcp",
+  "title": "Neobi MCP",
+  "description": "Open cannabis market intelligence for AI agents. Read-only Canadian retail market observation.",
+  "version": "0.1.0-preview",
+  "websiteUrl": "https://neobi.io/mcp",
+  "repository": {
+    "url": "https://github.com/neobi-ai/neobi-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://neobi-apim-cc.azure-api.net/mcp-open"
+    }
+  ]
+}
