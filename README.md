@@ -6,7 +6,7 @@ Connect any MCP-compatible agent directly to Neobi's normalized Canadian cannabi
 data — products, stores, brands, observed pricing, assortment, and distribution.
 
 ```
-https://neobi-apim-cc.azure-api.net/mcp-open
+https://neobi-apim-cc.azure-api.net/mcp-open-prod
 ```
 
 **Remote server. Nothing to install.** Point your client at the endpoint above and ask.
@@ -21,7 +21,7 @@ Open data. Open protocol.
 **Claude Code**
 
 ```bash
-claude mcp add --transport http neobi https://neobi-apim-cc.azure-api.net/mcp-open
+claude mcp add --transport http neobi https://neobi-apim-cc.azure-api.net/mcp-open-prod
 ```
 
 **Claude (web / Desktop)** — Settings → Connectors → **Add custom connector** →
@@ -29,13 +29,13 @@ paste the URL. Nothing else to fill in. ([details](examples/claude.md))
 
 **Cursor** — one-click:
 
-[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_Neobi_MCP-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=neobi&config=eyJ1cmwiOiJodHRwczovL25lb2JpLWFwaW0tY2MuYXp1cmUtYXBpLm5ldC9tY3Atb3BlbiJ9)
+[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_Neobi_MCP-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=neobi&config=eyJ1cmwiOiJodHRwczovL25lb2JpLWFwaW0tY2MuYXp1cmUtYXBpLm5ldC9tY3Atb3Blbi1wcm9kIn0=)
 ([manual setup](examples/cursor.md))
 
 **VS Code (Copilot)**
 
 ```bash
-code --add-mcp "{\"name\":\"neobi\",\"type\":\"http\",\"url\":\"https://neobi-apim-cc.azure-api.net/mcp-open\"}"
+code --add-mcp "{\"name\":\"neobi\",\"type\":\"http\",\"url\":\"https://neobi-apim-cc.azure-api.net/mcp-open-prod\"}"
 ```
 
 **ChatGPT** — developer-mode connector, see [examples/chatgpt.md](examples/chatgpt.md).
@@ -111,12 +111,16 @@ Details: [docs/access.md](docs/access.md).
 ## Behind the endpoint
 
 MCP is an agent-facing projection of Neobi's versioned REST market API — same data,
-same operations, same rate limits. REST remains the canonical integration path for
-applications:
+same operations, same rate limits. The tool definitions your client discovers from
+`tools/list` are generated from that API's own contract, so the server and this
+documentation cannot drift apart on their own.
 
-- Interactive API reference: [neobi.io/api-docs](https://neobi.io/api-docs)
+- Tool reference: [neobi.io/api-docs](https://neobi.io/api-docs)
 - MCP overview: [neobi.io/mcp](https://neobi.io/mcp)
 - Open data: [neobi.io/open-data](https://neobi.io/open-data)
+
+MCP is the public API. Direct REST access to the market API is arranged through
+Neobi onboarding — [info@neobi.io](mailto:info@neobi.io).
 
 ---
 

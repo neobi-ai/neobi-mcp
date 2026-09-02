@@ -5,7 +5,7 @@
 Custom connectors require a paid Claude plan.
 
 1. **Settings → Connectors → Add custom connector**
-2. URL: `https://neobi-apim-cc.azure-api.net/mcp-open`
+2. URL: `https://neobi-apim-cc.azure-api.net/mcp-open-prod`
 3. Save. No credentials — the open tier takes none.
 
 On a free plan, bridge the remote server through a local process in
@@ -16,7 +16,7 @@ On a free plan, bridge the remote server through a local process in
   "mcpServers": {
     "neobi": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://neobi-apim-cc.azure-api.net/mcp-open"]
+      "args": ["-y", "mcp-remote", "https://neobi-apim-cc.azure-api.net/mcp-open-prod"]
     }
   }
 }
@@ -25,7 +25,7 @@ On a free plan, bridge the remote server through a local process in
 ## Claude Code
 
 ```bash
-claude mcp add --transport http neobi https://neobi-apim-cc.azure-api.net/mcp-open
+claude mcp add --transport http neobi https://neobi-apim-cc.azure-api.net/mcp-open-prod
 ```
 
 Or in `.mcp.json` at the project root:
@@ -35,7 +35,7 @@ Or in `.mcp.json` at the project root:
   "mcpServers": {
     "neobi": {
       "type": "http",
-      "url": "https://neobi-apim-cc.azure-api.net/mcp-open"
+      "url": "https://neobi-apim-cc.azure-api.net/mcp-open-prod"
     }
   }
 }

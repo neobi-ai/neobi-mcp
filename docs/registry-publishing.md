@@ -4,6 +4,33 @@ Maintainer guide for publishing and updating the `io.neobi/mcp` entry in the
 [official MCP Registry](https://registry.modelcontextprotocol.io). The metadata lives
 in [`server.json`](../server.json) at the repo root.
 
+> **Status: not published yet.** Verified 2026-09-02 —
+> `GET /v0/servers?search=io.neobi` returns zero results. Nothing named `io.neobi/mcp`
+> exists in the registry, so no version has been claimed and nothing is immutable yet.
+
+## Settle the URL before the first publish
+
+The registry treats a published version as **immutable**, and `remotes[0].url` is the
+one field every client copies into its config. Changing it later means a version bump
+plus every existing user re-configuring by hand — and the open tier has no accounts, so
+**there is no way to notify them**. Get this right once.
+
+`server.json` currently points at `https://neobi-apim-cc.azure-api.net/mcp-open-prod`.
+That is correct and live, but it is an Azure-generated hostname: it names the APIM
+instance, the region (`cc` = Canada Central), and an internal open/prod split that means
+nothing to a caller. Moving off APIM, renaming the instance, or changing the tier layout
+breaks every published config.
+
+**Recommended before publishing:** stand up a vanity host on a Neobi domain — e.g.
+`https://mcp.neobi.io` — as an APIM custom domain, and publish that. `mcp-open` versus
+`mcp-open-prod` then becomes an internal routing detail that never reaches a client.
+As of 2026-09-02 `mcp.neobi.io` does not resolve. `data.neobi.ca` does resolve
+(20.116.227.247) and already fronts the REST market API, but returns 404 on `/mcp`,
+`/mcp-open-prod` and `/`, so it does not serve MCP today.
+
+Publishing the Azure hostname is not wrong — it works, and a later move is a normal
+version bump. It just spends the one free, no-migration-cost chance to pick the URL.
+
 ## Identity
 
 - **Namespace:** `io.neobi` — the reverse-DNS form of `neobi.io`, proven by domain

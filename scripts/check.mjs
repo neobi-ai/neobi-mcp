@@ -8,7 +8,7 @@
  *
  *   node scripts/check.mjs
  */
-const ENDPOINT = process.env.NEOBI_MCP_URL ?? "https://neobi-apim-cc.azure-api.net/mcp-open";
+const ENDPOINT = process.env.NEOBI_MCP_URL ?? "https://neobi-apim-cc.azure-api.net/mcp-open-prod";
 
 async function rpc(method, params, id) {
   const res = await fetch(ENDPOINT, {

@@ -9,7 +9,7 @@ Public, read-only market observation.
 
 | | |
 |---|---|
-| Endpoint | `https://neobi-apim-cc.azure-api.net/mcp-open` |
+| Endpoint | `https://neobi-apim-cc.azure-api.net/mcp-open-prod` |
 | Credentials | **None** — no account, no API key |
 | Tools | 9 read-only market tools |
 | Rate limit | 60 requests/min per client |

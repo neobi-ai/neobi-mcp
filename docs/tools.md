@@ -1,6 +1,6 @@
 # Tool reference
 
-Nine read-only tools, served from `https://neobi-apim-cc.azure-api.net/mcp-open`.
+Nine read-only tools, served from `https://neobi-apim-cc.azure-api.net/mcp-open-prod`.
 
 This reference describes deployed production behavior. The definitions your client sees
 from `tools/list` are generated from the same API contract that serves REST callers, so
