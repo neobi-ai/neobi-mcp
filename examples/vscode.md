@@ -5,7 +5,7 @@ Requires VS Code with MCP support enabled (Copilot agent mode).
 ## CLI
 
 ```bash
-code --add-mcp "{\"name\":\"neobi\",\"type\":\"http\",\"url\":\"https://neobi-apim-cc.azure-api.net/mcp-open-prod\"}"
+code --add-mcp "{\"name\":\"neobi\",\"type\":\"http\",\"url\":\"https://neobi-apim-cc.azure-api.net/open\"}"
 ```
 
 ## Manual
@@ -17,7 +17,7 @@ Workspace: `.vscode/mcp.json` — or add to your user profile's MCP configuratio
   "servers": {
     "neobi": {
       "type": "http",
-      "url": "https://neobi-apim-cc.azure-api.net/mcp-open-prod"
+      "url": "https://neobi-apim-cc.azure-api.net/open"
     }
   }
 }

@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://neobi-apim-cc.azure-api.net/mcp-open-prod"
+      "url": "https://neobi-apim-cc.azure-api.net/open"
     }
   ]
 }

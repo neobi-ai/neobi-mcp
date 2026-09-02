@@ -6,7 +6,7 @@ Connect any MCP-compatible agent directly to Neobi's normalized Canadian cannabi
 data — products, stores, brands, observed pricing, assortment, and distribution.
 
 ```
-https://neobi-apim-cc.azure-api.net/mcp-open-prod
+https://neobi-apim-cc.azure-api.net/open
 ```
 
 **Remote server. Nothing to install.** Point your client at the endpoint above and ask.
@@ -21,7 +21,7 @@ Open data. Open protocol.
 **Claude Code**
 
 ```bash
-claude mcp add --transport http neobi https://neobi-apim-cc.azure-api.net/mcp-open-prod
+claude mcp add --transport http neobi https://neobi-apim-cc.azure-api.net/open
 ```
 
 **Claude (web / Desktop)** — Settings → Connectors → **Add custom connector** →
@@ -29,13 +29,13 @@ paste the URL. Nothing else to fill in. ([details](examples/claude.md))
 
 **Cursor** — one-click:
 
-[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_Neobi_MCP-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=neobi&config=eyJ1cmwiOiJodHRwczovL25lb2JpLWFwaW0tY2MuYXp1cmUtYXBpLm5ldC9tY3Atb3Blbi1wcm9kIn0=)
+[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_Neobi_MCP-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=neobi&config=eyJ1cmwiOiJodHRwczovL25lb2JpLWFwaW0tY2MuYXp1cmUtYXBpLm5ldC9vcGVuIn0=)
 ([manual setup](examples/cursor.md))
 
 **VS Code (Copilot)**
 
 ```bash
-code --add-mcp "{\"name\":\"neobi\",\"type\":\"http\",\"url\":\"https://neobi-apim-cc.azure-api.net/mcp-open-prod\"}"
+code --add-mcp "{\"name\":\"neobi\",\"type\":\"http\",\"url\":\"https://neobi-apim-cc.azure-api.net/open\"}"
 ```
 
 **ChatGPT** — developer-mode connector, see [examples/chatgpt.md](examples/chatgpt.md).
@@ -100,7 +100,7 @@ Full methodology: [docs/data-methodology.md](docs/data-methodology.md).
 | | |
 |---|---|
 | Current tier | **Open preview** — public, read-only, no credentials |
-| Rate limit | 60 requests/min per client |
+| Rate limit | 60 requests/min and 2,000/day, per caller IP |
 | Result caps | 500 stores per list, 100 ranking rows |
 | Caching | Responses cached ~10 minutes |
 | SLA | None — this is a preview; names and shapes may change |

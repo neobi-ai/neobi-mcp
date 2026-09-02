@@ -7,7 +7,7 @@ ChatGPT supports remote MCP servers through **developer-mode connectors**
    under Advanced settings.
 2. **Create** a new connector:
    - Name: `Neobi`
-   - MCP server URL: `https://neobi-apim-cc.azure-api.net/mcp-open-prod`
+   - MCP server URL: `https://neobi-apim-cc.azure-api.net/open`
    - Authentication: **None**
 3. Save, then enable the connector in a conversation (Composer → tools / connectors).
 

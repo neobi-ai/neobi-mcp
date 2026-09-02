@@ -15,21 +15,35 @@ one field every client copies into its config. Changing it later means a version
 plus every existing user re-configuring by hand — and the open tier has no accounts, so
 **there is no way to notify them**. Get this right once.
 
-`server.json` currently points at `https://neobi-apim-cc.azure-api.net/mcp-open-prod`.
-That is correct and live, but it is an Azure-generated hostname: it names the APIM
-instance, the region (`cc` = Canada Central), and an internal open/prod split that means
-nothing to a caller. Moving off APIM, renaming the instance, or changing the tier layout
-breaks every published config.
+`server.json` currently points at `https://neobi-apim-cc.azure-api.net/open`.
 
-**Recommended before publishing:** stand up a vanity host on a Neobi domain — e.g.
-`https://mcp.neobi.io` — as an APIM custom domain, and publish that. `mcp-open` versus
-`mcp-open-prod` then becomes an internal routing detail that never reaches a client.
-As of 2026-09-02 `mcp.neobi.io` does not resolve. `data.neobi.ca` does resolve
-(20.116.227.247) and already fronts the REST market API, but returns 404 on `/mcp`,
-`/mcp-open-prod` and `/`, so it does not serve MCP today.
+**The path is settled.** APIM was restructured 2026-09-02 so the public surface is addressed
+by tier — `open` and `customer` — rather than by environment. Every environment-named path
+that came before (`mcp-open`, `mcp-open-prod`, `mcp`, `mcp-prod`) is now a permanent alias
+pointing at production, kept forever because the open tier has no accounts and there is no
+way to notify clients already configured against them.
 
-Publishing the Azure hostname is not wrong — it works, and a later move is a normal
-version bump. It just spends the one free, no-migration-cost chance to pick the URL.
+**The host is not settled, and it is blocked rather than merely deferred.** The hostname is
+Azure-generated: it names the APIM instance and the region (`cc` = Canada Central). Moving
+off APIM or renaming the instance breaks every published config.
+
+`mcp.neobi.io` exists and resolves to APIM (CNAME to `neobi-apim-cc.azure-api.net`, created
+in Azure DNS 2026-09-02), but APIM cannot serve it. Two independent reasons:
+
+- Azure has **suspended new managed-certificate requests** for API Management. The error
+  names a window of 2025-08-15 to 2026-06-30, which has passed, yet it still refuses.
+- The cert-manager automation in AKS uses an **HTTP-01 solver**, which requires the hostname
+  to resolve to the nginx ingress. APIM requires it to resolve to APIM. A name cannot do
+  both, so the existing automation structurally cannot issue this certificate.
+
+Resolving it needs one of: a DNS-01 solver plus a Key Vault path into APIM (which also needs
+an APIM managed identity, absent today), a certificate uploaded to APIM directly, or a
+decision to front the open tier from the nginx ingress and replace APIM's rate limiting with
+nginx annotations.
+
+Publishing the Azure hostname is not wrong — it works, it is rate-limited, and a later move
+is a normal version bump. It just spends the one free, no-migration-cost chance to pick the
+host.
 
 ## Identity
 

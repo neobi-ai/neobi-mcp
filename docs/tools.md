@@ -1,6 +1,6 @@
 # Tool reference
 
-Nine read-only tools, served from `https://neobi-apim-cc.azure-api.net/mcp-open-prod`.
+Nine read-only tools, served from `https://neobi-apim-cc.azure-api.net/open`.
 
 This reference describes deployed production behavior. The definitions your client sees
 from `tools/list` are generated from the same API contract that serves REST callers, so
@@ -17,7 +17,7 @@ what is documented here and what the server advertises cannot drift independentl
   applied), `asOf` (the timestamp of the underlying data — quote this, not "today"),
   `sourceClass`, and `basis`. Some responses add explicit `caveats`.
 - Store counts are distinct retail locations, not banners, chains, or accounts.
-- Rate limit: 60 requests/min per client. Responses are cached ~10 minutes.
+- Rate limit: 60 requests/min and 2,000/day, both counted per caller IP. Responses are cached ~10 minutes.
 
 ---
 
@@ -264,5 +264,5 @@ A cache-miss can take ~30 seconds; repeat calls are instant.
 | "No stores carry this" for a product you know exists | Loose wording passed to a name-matched tool | Call `search_products` first, pass the exact name or GTIN |
 | Empty result for `"AB"`-style input on an older client | Province not normalized | Full names always work; codes are normalized server-side |
 | `isError: true` with `dimension_unsupported` | Asked to rank by producer/LP | Rank by `brand` — see above |
-| HTTP 429 | Rate limited (60/min) | Back off and retry |
+| HTTP 429 | Rate limited (60/min or 2,000/day) | Back off and retry |
 | First call on a big province is slow | Cache miss on an expensive aggregate | Expected; the retry is instant |
