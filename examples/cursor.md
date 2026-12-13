@@ -1,15 +1,14 @@
 # Cursor
 
-## One-click
+## One click
 
-[**Add Neobi MCP to Cursor**](cursor://anysphere.cursor-deeplink/mcp/install?name=neobi&config=eyJ1cmwiOiJodHRwczovL25lb2JpLWFwaW0tY2MuYXp1cmUtYXBpLm5ldC9vcGVuIn0=)
+[**Add Neobi to Cursor**](https://cursor.com/install-mcp?name=neobi&config=eyJ1cmwiOiJodHRwczovL25lb2JpLWFwaW0tY2MuYXp1cmUtYXBpLm5ldC9vcGVuIn0=)
 
-(The link uses Cursor's `cursor://anysphere.cursor-deeplink/mcp/install` scheme with a
-base64-encoded config — Cursor will show a confirmation prompt before installing.)
+The link opens cursor.com, which hands over to Cursor. Cursor asks you to confirm. This connects without a key.
 
 ## Manual
 
-Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per project):
+Add to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
 
 ```json
 {
@@ -21,9 +20,30 @@ Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per project):
 }
 ```
 
-No environment variables, no headers, no credentials.
+## With a Neobi key
+
+Set `NEOBI_KEY` in your environment before starting Cursor, and add the header. The file holds only
+the variable's name, never the key:
+
+```json
+{
+  "mcpServers": {
+    "neobi": {
+      "url": "https://neobi-apim-cc.azure-api.net/open",
+      "headers": {
+        "Ocp-Apim-Subscription-Key": "${env:NEOBI_KEY}"
+      }
+    }
+  }
+}
+```
 
 ## Verify
 
-Open the MCP panel in Cursor settings — `neobi` should list nine tools. Then ask the
-agent: *"Which Alberta stores carry Spinach?"*
+In Cursor's MCP settings, `neobi` should list 19 tools. That is the same number with or without a
+key: locked tools are listed too.
+
+Works without a key: *"How many cannabis stores are there in Alberta, and what date is that count
+from?"*
+
+With a key, also try: *"Which Calgary stores carry Spinach?"*

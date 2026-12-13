@@ -1,25 +1,20 @@
 # ChatGPT
 
-ChatGPT supports remote MCP servers through **developer-mode connectors**
-(available on paid plans; exact availability varies by plan and workspace policy).
+ChatGPT's custom connectors sign in with OAuth or with no authentication, so they cannot send a
+Neobi key. **ChatGPT runs the three no-key tools:** product search, brand search and market size.
+For the tools that need a key, connect from [Claude Code](claude.md), [Cursor](cursor.md) or
+[VS Code](vscode.md).
 
-1. **Settings → Apps & Connectors** (or **Connectors**) → enable **Developer mode**
-   under Advanced settings.
-2. **Create** a new connector:
-   - Name: `Neobi`
-   - MCP server URL: `https://neobi-apim-cc.azure-api.net/open`
-   - Authentication: **None**
-3. Save, then enable the connector in a conversation (Composer → tools / connectors).
+1. Open **Plugins**, select the plus button, then **Add custom MCP server**.
+2. Name it `Neobi` and paste `https://neobi-apim-cc.azure-api.net/open` under **Connection**.
+3. Set authentication to **No authentication**.
+4. Tick the risk acknowledgement, select **Create as a plugin**, and install it.
+5. In a new chat, type `@` and pick **Neobi**.
 
-Notes:
-
-- ChatGPT only talks to **remote** MCP servers — which is exactly what this is; there
-  is nothing to run locally.
-- The open tier needs no OAuth, so "no authentication" is the correct setting.
-- Connector UI locations shift between ChatGPT releases; the constants are the URL and
-  the no-auth setting.
+Availability depends on your plan and workspace permissions. If your workspace still shows the
+earlier Apps screen, use **Apps → Create** with the same URL and no authentication.
 
 ## Verify
 
-Ask: *"Using the Neobi connector, what are the 5 most widely distributed pre-roll
-brands in Alberta?"*
+Ask: *"Using Neobi, how many cannabis stores are there in Alberta, and what date is that count
+from?"*

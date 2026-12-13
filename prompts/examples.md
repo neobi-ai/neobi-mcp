@@ -1,59 +1,80 @@
 # Example prompts
 
-Real questions the open tools answer well, grouped by the kind of work they support.
-Paste any of these into a connected agent as-is.
+Grouped by the access level they need. Replace anything in `[BRACKETS]` first; the rest can be
+pasted as it is.
 
-## Market structure
+Say "Using Neobi" if your assistant has other sources connected.
+
+## No key
+
+```
+How many cannabis stores are there in British Columbia?
+How many distinct products are on Canadian menus right now?
+Find Pink Kush products in Alberta.
+What is the exact catalogue spelling of the brand Spinach, and how many stores list it in Alberta?
+We're in 40 Alberta stores. What's that as a share of the province's stores?
+```
+
+## Neobi key
+
+**Market structure**
 
 ```
 What are the 10 most widely distributed pre-roll brands in Alberta?
 Which brands have the widest distribution in Ontario vapes?
-How many cannabis stores are there in British Columbia?
-How many distinct products are on Canadian menus right now?
 What are the biggest product categories in Saskatchewan by shelf presence?
 ```
 
-## Product lookups
+**Product lookups**
 
 ```
-Find Pink Kush products in Alberta.
-How many stores carry Pure Sunfarms Pink Kush 7g?
-What does GTIN 628188000133 sell for across Alberta menus?
-Which stores list this product cheapest in Calgary?
+How many Alberta stores list Pure Sunfarms Pink Kush 7g?
+What does Pure Sunfarms Pink Kush 7g list for across Alberta menus?
+Which Calgary stores list Pure Sunfarms Pink Kush 7g cheapest?
 ```
 
-## Brand footprint
+**Brand footprint**
 
 ```
-Which Alberta stores carry Spinach?
-Compare Back Forty and SHRED's store counts in Alberta pre-rolls.
-What share of Alberta's available points of distribution does Pure Sunfarms occupy?
-Which of Spinach's products are in the most stores?
+Which Calgary stores carry Spinach?
+Which of Spinach's products are in the most Alberta stores?
+Which stores carry [BRAND] in Manitoba? (any brand, not only your own)
 ```
 
-## Account research
+**Store research**
+
+Name a store with its street and no comma, such as "FivePoint Cannabis 945 General Avenue".
 
 ```
-What does store X stock, by category?
-Is store X priced above or below the provincial average in edibles?
-Which stores carry my competitor's brand in Manitoba? (any brand — this is public observation)
+What does [STORE AND STREET] stock, by category?
+Is [STORE AND STREET] priced above or below the provincial average in edibles?
+Does [STORE AND STREET] currently list [PRODUCT], and at what price?
 ```
 
-## Grounded comparisons
+**Your own portfolio** (needs a key linked to your account, an active or trial plan, and your
+brands set up)
 
 ```
-We're in 40 Alberta stores. What's that as a share of the province?
-(The agent should call get_market_size for the denominator first.)
-
-Our sales share in Ontario is 4.2%. Is our shelf presence ahead or behind that?
-(The agent should pass salesMarketSharePct to analyze_brand_pod_share.)
+List my brands and flag any with no catalogue match.
+In Alberta, which stores are missing the most of my portfolio?
+Which Alberta stores carry [COMPETITOR BRAND] but not [MY BRAND]?
 ```
 
-## What NOT to ask
+## Neobi Pro
 
-These are outside the open dataset — expect the agent to say so rather than guess:
+A Neobi key does not unlock these yet. See [access.md](../docs/access.md#neobi-pro).
 
-- Anything about units sold, revenue, or sales market share (menu observation only)
-- Wholesale, landed, or promotional pricing
-- US or non-Canadian markets
-- A ranking of licensed producers (the data can't support it; rank by brand instead)
+```
+What share of Alberta's available points of distribution does Pure Sunfarms have?
+Our sales share in Ontario is 4.2%. Is [BRAND]'s shelf presence ahead of or behind that?
+When was each Neobi data source last updated?
+```
+
+## What not to ask
+
+These are outside the data. Expect the assistant to say so rather than guess:
+
+- Units sold, revenue or sales market share. Neobi observes menus only
+- Wholesale, landed or promotional pricing
+- The US, or any market outside Canada
+- A ranking of licensed producers. The data can't support it, so rank by brand

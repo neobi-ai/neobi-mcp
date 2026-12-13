@@ -4,7 +4,7 @@ Maintainer guide for publishing and updating the `io.neobi/mcp` entry in the
 [official MCP Registry](https://registry.modelcontextprotocol.io). The metadata lives
 in [`server.json`](../server.json) at the repo root.
 
-> **Status: not published yet.** Verified 2026-09-02 —
+> **Status: not published yet.** Verified 2026-12-12 —
 > `GET /v0/servers?search=io.neobi` returns zero results. Nothing named `io.neobi/mcp`
 > exists in the registry, so no version has been claimed and nothing is immutable yet.
 
@@ -12,13 +12,13 @@ in [`server.json`](../server.json) at the repo root.
 
 The registry treats a published version as **immutable**, and `remotes[0].url` is the
 one field every client copies into its config. Changing it later means a version bump
-plus every existing user re-configuring by hand — and the open tier has no accounts, so
-**there is no way to notify them**. Get this right once.
+plus every existing user re-configuring by hand. People connected without a key have no
+account, so **there is no way to notify them**. Get this right once.
 
 `server.json` currently points at `https://neobi-apim-cc.azure-api.net/open`.
 
-**The path is settled.** APIM was restructured 2026-09-02 so the public surface is addressed
-by tier — `open` and `customer` — rather than by environment. Every environment-named path
+**The path is settled.** One address, `open`, serves every access level; the key decides what it
+answers. Every environment-named path
 that came before (`mcp-open`, `mcp-open-prod`, `mcp`, `mcp-prod`) is now a permanent alias
 pointing at production, kept forever because the open tier has no accounts and there is no
 way to notify clients already configured against them.

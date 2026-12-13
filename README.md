@@ -1,22 +1,41 @@
-# Neobi MCP
+# Neobi AI Connector
 
-**Open cannabis market intelligence for AI agents.**
+**Canadian cannabis retail data for AI assistants and agents.**
 
-Connect any MCP-compatible agent directly to Neobi's normalized Canadian cannabis retail
-data — products, stores, brands, observed pricing, assortment, and distribution.
+Connect any assistant that supports remote MCP servers to Neobi's normalized view of Canadian
+retail menus: products, stores, brands, observed prices, assortment and distribution.
 
 ```
 https://neobi-apim-cc.azure-api.net/open
 ```
 
-**Remote server. Nothing to install.** Point your client at the endpoint above and ask.
-The open tier is read-only, needs no account, no API key, and no credentials.
+**Remote server. Nothing to install.** Every tool is read-only, and the same address serves every
+access level.
 
-Open data. Open protocol.
+## Access levels
 
----
+You can connect without an account. A key decides how much the connector will answer.
+
+| Level | What it unlocks | How to get it |
+|---|---|---|
+| **No key** | 3 tools: product search, brand search and market size | Connect, nothing else |
+| **Neobi key** | 14 more: where brands are stocked, observed prices, store menus, rankings and your own portfolio | [Get early access](https://neobi.io/early-access) |
+| **Neobi Pro** | 2 more: share of points of distribution and data freshness. **A Neobi key does not unlock these yet, even on a Pro plan** | [Ask Neobi](mailto:info@neobi.io) |
+
+Your client always lists all 19 tools. A locked tool answers with the level that unlocks it, so
+that message means "needs access", not "broken".
+
+**Keep your key safe.** Send it only as a request header named `Ocp-Apim-Subscription-Key`. Never
+put it in the URL, a chat or a shared file: connector settings and screenshots show the URL in
+plain text.
 
 ## Connect
+
+These steps connect without a key. Each guide also shows how to add one.
+
+**Claude (web and Desktop)**: Customize → Connectors → **+ Add** → **Add custom connector** →
+paste the URL → set the sign-in method to **No sign-in** → **Add**.
+([details and keys](examples/claude.md))
 
 **Claude Code**
 
@@ -24,26 +43,20 @@ Open data. Open protocol.
 claude mcp add --transport http neobi https://neobi-apim-cc.azure-api.net/open
 ```
 
-**Claude (web / Desktop)** — Settings → Connectors → **Add custom connector** →
-paste the URL. Nothing else to fill in. ([details](examples/claude.md))
+**Cursor**, one click:
 
-**Cursor** — one-click:
+[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_Neobi-000000)](https://cursor.com/install-mcp?name=neobi&config=eyJ1cmwiOiJodHRwczovL25lb2JpLWFwaW0tY2MuYXp1cmUtYXBpLm5ldC9vcGVuIn0=)
+([manual setup and keys](examples/cursor.md))
 
-[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_Neobi_MCP-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=neobi&config=eyJ1cmwiOiJodHRwczovL25lb2JpLWFwaW0tY2MuYXp1cmUtYXBpLm5ldC9vcGVuIn0=)
-([manual setup](examples/cursor.md))
+**VS Code (Copilot)**: add a short entry to one settings file. See
+[examples/vscode.md](examples/vscode.md).
 
-**VS Code (Copilot)**
+**ChatGPT**: runs the three no-key tools. See [examples/chatgpt.md](examples/chatgpt.md).
 
-```bash
-code --add-mcp "{\"name\":\"neobi\",\"type\":\"http\",\"url\":\"https://neobi-apim-cc.azure-api.net/open\"}"
-```
+**Anything else**: any client that supports remote MCP over streamable HTTP works. Paste the URL,
+and add the header if you have a key.
 
-**ChatGPT** — developer-mode connector, see [examples/chatgpt.md](examples/chatgpt.md).
-
-**Anything else** — any client that supports remote MCP over streamable HTTP works.
-Copy the URL; no headers required.
-
-Verify a connection without any client:
+Check the connection without any client (needs Node.js 18 or later):
 
 ```bash
 node scripts/check.mjs
@@ -51,78 +64,96 @@ node scripts/check.mjs
 
 ## Try asking
 
+**No key**
+
+```
+How many cannabis stores are there in Alberta, and what date is that count from?
+Find Pink Kush products in Alberta.
+What is the exact catalogue spelling of the brand Spinach, and how many stores list it?
+```
+
+**Neobi key**
+
 ```
 What are the 10 most widely distributed pre-roll brands in Alberta?
-Which Alberta stores carry Spinach?
-Find Pink Kush products in Alberta.
-What does this product sell for across Alberta menus?
-How many cannabis stores are there in British Columbia?
-What share of Alberta's shelf does Pure Sunfarms occupy?
+Which Calgary stores carry Spinach?
+What does Pure Sunfarms Pink Kush 7g list for across Alberta menus?
+```
+
+**Neobi Pro**
+
+```
+What share of Alberta's available points of distribution does Pure Sunfarms have?
 ```
 
 More in [prompts/examples.md](prompts/examples.md).
 
 ## Tools
 
-Nine read-only market tools. Full parameter reference: [docs/tools.md](docs/tools.md).
+Nineteen read-only tools. Full parameter reference: [docs/tools.md](docs/tools.md).
 
-| Tool | What it answers |
-|---|---|
-| `search_products` | Resolves loose wording to catalogued product names. Call before pricing/distribution lookups. |
-| `get_product_distribution` | How many stores carry a product. |
-| `get_product_pricing` | Average shelf price and the cheapest stores listing a product. |
-| `find_stores_carrying_brand` | Which stores stock a brand — any brand, including competitors. |
-| `get_store_assortment` | One store's category mix and price positioning. |
-| `get_brand_distribution_share` | A brand's shelf presence, product by product. |
-| `get_market_size` | Headline counts — stores, products, producers, brands, categories. |
-| `rank_by_distribution` | Biggest brands / products / categories by shelf presence. |
-| `analyze_brand_pod_share` | What share of a province's available points of distribution a brand occupies. |
+| Tool | What it answers | Level |
+|---|---|---|
+| `search_products` | Matches loose wording to catalogued product names. Call it before product lookups. | No key |
+| `search_brands` | Matches a brand name to the spelling the catalogue uses. Call it before brand lookups. | No key |
+| `get_market_size` | How many stores, products, brands or categories are observed. | No key |
+| `get_product_distribution` | How many stores list a product. | Neobi key |
+| `get_product_pricing` | Average observed shelf price, and the stores listing a product cheapest. | Neobi key |
+| `find_stores_carrying_brand` | Which stores list a brand. Works for any brand. | Neobi key |
+| `get_store_assortment` | One store's category mix and, on request, price position. | Neobi key |
+| `compare_store_assortments` | Up to 15 stores side by side, or the medical channel. | Neobi key |
+| `list_store_products` | The products in one category across named stores. | Neobi key |
+| `find_product_at_store` | Whether a store currently lists a product, and at what price. | Neobi key |
+| `get_brand_distribution_share` | A brand's products by store reach. | Neobi key |
+| `rank_by_distribution` | Brands, products or categories ranked by shelf presence. | Neobi key |
+| `get_my_context` | Your role, territory, stores, brands and plan. | Neobi key* |
+| `get_my_portfolio` | Your brands and the products tracked for them. | Neobi key* |
+| `find_distribution_gaps` | Stores missing the most of your portfolio. | Neobi key* |
+| `get_store_portfolio_detail` | Your coverage at one store. | Neobi key* |
+| `find_competitor_whitespace` | Stores listing a competitor but not your brand. | Neobi key* |
+| `analyze_brand_pod_share` | A brand's share of a province's points of distribution. | Neobi Pro |
+| `get_data_freshness` | When each data source was last updated. | Neobi Pro |
 
-Every response carries a `lineage` block — source, filters as applied, and the `asOf`
-timestamp of the underlying data — plus explicit `caveats` where they matter.
+\* Portfolio tools also need a key linked to your Neobi account and an active or trial plan. All but
+`get_my_context` need your brands set up too. See [docs/access.md](docs/access.md).
 
-## Data coverage
+Successful data responses carry a `lineage` block (source, filters as applied, and the `asOf` time
+of the underlying data) and an `attribution` block. When you publish a figure, credit
+"Source: Neobi" with a link to [neobi.io/plans](https://neobi.io/plans#ai-assistants) and the
+as-of date.
 
-Daily-refreshed observations of Canadian retail cannabis menus: all ten provinces and
-three territories, thousands of store menus, tens of thousands of catalogued products.
+## What the data is, and is not
 
-Two things this data **is not**:
+Daily observations of Canadian retail cannabis menus across all ten provinces and three
+territories.
 
-- **Not sales data.** Distribution measures shelf presence — how many store menus list a
-  product — not units or revenue sold. Never present shelf share as market share.
-- **Not point-of-sale.** Prices are observed retail menu prices, not wholesale or
-  transaction prices.
+- **Not sales data.** Distribution measures shelf presence: how many store menus list a product,
+  not how much it sells. Never present it as market share.
+- **Not point-of-sale.** Prices are observed retail menu prices, not wholesale or transaction
+  prices.
 
 Full methodology: [docs/data-methodology.md](docs/data-methodology.md).
 
-## Access
+## Limits
 
-| | |
-|---|---|
-| Current tier | **Open preview** — public, read-only, no credentials |
-| Rate limit | 60 requests/min and 2,000/day, per caller IP |
-| Result caps | 500 stores per list, 100 ranking rows |
-| Caching | Responses cached ~10 minutes |
-| SLA | None — this is a preview; names and shapes may change |
+| | No key | With a key |
+|---|---|---|
+| Requests | 20 a minute and 200 a day, per IP address | 60 a minute and 2,000 a day, per key |
+| Longest lists | 100 products per search | 500 rows for stores carrying a brand, a brand's products and competitor whitespace. Other tools stop sooner |
 
-Authenticated tiers add portfolio-aware intelligence for Neobi customers.
-Details: [docs/access.md](docs/access.md).
+Where a list is cut off, the response gives the true total. Responses can be cached for about 10
+minutes. This is a preview with no SLA. Tool names and response shapes may change. Details:
+[docs/access.md](docs/access.md).
 
-## Behind the endpoint
+## Links
 
-MCP is an agent-facing projection of Neobi's versioned REST market API — same data,
-same operations, same rate limits. The tool definitions your client discovers from
-`tools/list` are generated from that API's own contract, so the server and this
-documentation cannot drift apart on their own.
-
-- Tool reference: [neobi.io/api-docs](https://neobi.io/api-docs)
-- MCP overview: [neobi.io/mcp](https://neobi.io/mcp)
+- Plans and access levels: [neobi.io/plans](https://neobi.io/plans#ai-assistants)
+- AI Connector overview and live console: [neobi.io/developers](https://neobi.io/developers)
+- Tool reference on the web: [neobi.io/api-docs](https://neobi.io/api-docs)
 - Open data: [neobi.io/open-data](https://neobi.io/open-data)
-
-MCP is the public API. Direct REST access to the market API is arranged through
-Neobi onboarding — [info@neobi.io](mailto:info@neobi.io).
+- Questions: [info@neobi.io](mailto:info@neobi.io)
 
 ---
 
-**Neobi** — market intelligence infrastructure for humans, applications, and AI agents.
-[neobi.io](https://neobi.io) · [info@neobi.io](mailto:info@neobi.io)
+**Neobi**: market intelligence for people, applications and AI agents.
+[neobi.io](https://neobi.io)
