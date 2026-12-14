@@ -62,7 +62,7 @@ Which Alberta stores carry [COMPETITOR BRAND] but not [MY BRAND]?
 
 ## Neobi Pro
 
-A Neobi key does not unlock these yet. See [access.md](../docs/access.md#neobi-pro).
+These need a key linked to an account on an active Pro plan or trial. See [access.md](../docs/access.md#neobi-pro).
 
 ```
 What share of Alberta's available points of distribution does Pure Sunfarms have?

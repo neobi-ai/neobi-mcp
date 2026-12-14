@@ -20,7 +20,7 @@ You can connect without an account. A key decides how much the connector will an
 |---|---|---|
 | **No key** | 3 tools: product search, brand search and market size | Connect, nothing else |
 | **Neobi key** | 14 more: where brands are stocked, observed prices, store menus, rankings and your own portfolio | [Get early access](https://neobi.io/early-access) |
-| **Neobi Pro** | 2 more: share of points of distribution and data freshness. **A Neobi key does not unlock these yet, even on a Pro plan** | [Ask Neobi](mailto:info@neobi.io) |
+| **Neobi Pro** | 2 more: share of points of distribution and data freshness. Unlocked by a key linked to an account on a Pro plan or trial | [Ask Neobi](mailto:info@neobi.io) |
 
 Your client always lists all 19 tools. A locked tool answers with the level that unlocks it, so
 that message means "needs access", not "broken".

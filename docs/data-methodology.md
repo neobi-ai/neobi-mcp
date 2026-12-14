@@ -34,8 +34,8 @@ base data.
   `rank_by_distribution`, and `analyze_brand_pod_share` measure how many stores carry
   something, not how much it sells. A brand in many stores is not necessarily the
   brand selling the most units. Never present these figures as sales market share.
-- **No observed sales.** Neobi has no point-of-sale data. Neobi Pro adds store-level
-  performance estimates, which are modelled: always describe them as estimates.
+- **No observed sales.** Neobi has no point-of-sale data, and a Neobi key never returns
+  estimated sales or units, on any plan. The high or low opportunity scores are modelled.
 - **Store counts are distinct retail locations**, not banners, chains, or accounts.
 - **Prices are observed retail menu prices**, not wholesale, landed, or promotional
   cost. Placeholder and conflicting prices are removed before averaging, and averages are

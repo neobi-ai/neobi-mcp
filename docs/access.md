@@ -8,7 +8,7 @@ Your client always sees all 19 tools. A tool above your level answers with the l
 |---|---|---|---|
 | Tools | 3 | 17 | 19 |
 | How to get it | Connect, nothing else | [neobi.io/early-access](https://neobi.io/early-access), or from Neobi if you are a customer | [Ask Neobi](mailto:info@neobi.io). See [below](#neobi-pro) |
-| Requests | 20 a minute, 200 a day, per IP address | 60 a minute, 2,000 a day, per key | Ask Neobi |
+| Requests | 20 a minute, 200 a day, per IP address | 60 a minute, 2,000 a day, per key | Same as a Neobi key |
 | Stores carrying a brand, a brand's products, competitor whitespace | Not included | Up to 500 rows, with the true total | No 500-row cap |
 
 The service is a preview: no SLA, and names and response shapes may change.
@@ -42,13 +42,15 @@ The portfolio comes from the key. A client cannot ask for someone else's.
 
 ## Neobi Pro
 
-**A Neobi key does not unlock Pro tools yet, even when the account has a Pro plan or trial.** They
-need a Neobi sign-in that this connector does not offer yet. Write to
-[info@neobi.io](mailto:info@neobi.io) if you need them. What a Pro plan includes:
+A Neobi key unlocks Pro when it is linked to your Neobi account and that account is on an active Pro
+plan or trial. There is no separate Pro key and nothing to change in your client. When the plan or
+trial ends, the key goes back to the Neobi key level. If your account has Pro but these tools are
+still locked, write to [info@neobi.io](mailto:info@neobi.io). What a Pro plan includes:
 [neobi.io/plans](https://neobi.io/plans).
 
-Adds `analyze_brand_pod_share` and `get_data_freshness`, store-level performance estimates
-(modelled, not observed), and the three lists above with no 500-row cap.
+Adds `analyze_brand_pod_share` and `get_data_freshness`, and the three lists above without the
+500-row cap (up to 10,000 rows). A key never returns estimated
+sales or units, on any plan. The high or low opportunity scores are modelled.
 
 ## Enterprise
 
@@ -59,7 +61,7 @@ Custom integrations, private data and security controls. [Talk to the team](http
 | Message | What it means |
 |---|---|
 | "This needs a Neobi key..." | No valid key reached the server. A mistyped key gets the same answer as no key, so check both the key and the header name |
-| "This is part of Neobi Pro..." | The tool needs Pro, and a key does not unlock it yet. See [Neobi Pro](#neobi-pro) |
+| "This is part of Neobi Pro..." | The tool needs a key linked to an account on an active Pro plan or trial. See [Neobi Pro](#neobi-pro) |
 | "This tool needs to know which Neobi customer you are..." | Your key works but is not linked to an account. Ask Neobi to link it |
 | `entitlement_required` | The linked account has no active or trial plan |
 | `no_portfolio_configured` | No brands are set up on the account yet |

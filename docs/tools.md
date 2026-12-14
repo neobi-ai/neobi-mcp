@@ -392,8 +392,8 @@ Rank a province's stores by how much of your portfolio they are missing, with ex
 | `minAssortmentSize` | integer | no | Only stores listing at least this many products |
 | `compact` | boolean | no | Shorter rows, for long lists |
 
-A store with `menuObserved: false` is missing data, not an opportunity. Opportunity scores are
-Neobi's modelled estimates.
+A store with `menuObserved: false` is missing data, not an opportunity. Opportunity scores
+(high or low) are modelled by Neobi and come without sales or unit figures.
 
 **Errors:** `province_required`, `province_unrecognized`, `maxCoveragePct_out_of_range`
 
@@ -488,7 +488,7 @@ Report when each underlying data source was last updated. No parameters. Without
 | Symptom | Cause | Fix |
 |---|---|---|
 | "This needs a Neobi key" | The call arrived without a valid key | Check the key and the `Ocp-Apim-Subscription-Key` header. See [access.md](access.md) |
-| "This is part of Neobi Pro" | A key does not unlock Pro tools yet | See [access.md](access.md#neobi-pro) |
+| "This is part of Neobi Pro" | The key's account is not on an active Pro plan or trial | See [access.md](access.md#neobi-pro) |
 | A national number when you asked for a province | The province was misspelled | Check `lineage.filters.province` |
 | "No stores carry this" for a product or brand you know exists | Loose wording passed to an exact-match tool | Call `search_products` or `search_brands` first |
 | `no_store_match` for a store you know exists | A comma between the store name and street | Leave the comma out |
